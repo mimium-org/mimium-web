@@ -17,7 +17,7 @@ mimium v4.1.0の機能として、mimiumのソースコードをRust言語のソ
 
 例えば、サイン波を出力する簡単なコード(exampleの`getnow.mmm`)を例にしてみましょう。
 
-```mimium{height="500px",label="getnow.mmm"}
+```mimium{height="200px",label="getnow.mmm"}
 fn dsp(){
     let time = now * 440.0 / samplerate
     let nphase = time % 1.0 
@@ -128,4 +128,4 @@ fn main() {
 
 実行スピードに関しては、FaustやCmajorと比較すると、mimiumはRustに変換した後でもクロージャや配列を使うコードには小さなランタイムでのヒープメモリ確保を行う形式をとっている都合上多少速度が劣ることが推測されます。ただし、uzulangのサンプルのような、Faustでは実現不可能なコードもRustに直接変換できることはmimiumの利点と言えるでしょう。
 
-現在のところ、`Control`や`Probe`マクロのような入出力のパラメーターを与える機能はまだサポートされていません。これは今後のアップデートで対応予定です。
+現在のところ、`Control`や`Probe`マクロのような入出力のパラメーターを与える機能は実装中です。これは今後のアップデートで対応予定です。

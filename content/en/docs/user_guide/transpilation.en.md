@@ -16,7 +16,7 @@ You can use this feature by passing the `--emit-rust` option to `mimium-cli`, an
 
 As an example, consider a simple sine-wave generator (`getnow.mmm`):
 
-```mimium{height="500px",label="getnow.mmm"}
+```mimium{height="200px",label="getnow.mmm"}
 fn dsp(){
     let time = now * 440.0 / samplerate
     let nphase = time % 1.0 
