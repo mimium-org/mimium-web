@@ -12,9 +12,7 @@ linkTitle: "mimium"
 > また、[オンラインエディタ](https://mimium-org.github.io/mimium-web-editor/)もお試しください。
 
 
-
-
-{{< figure src="/img/mimium_logo_slant.svg" class="center" >}}
+{{< figure src="/img/mimium_logo_slant.svg" class="text-center" >}}
 
 ```mimium{height="500px",label="cascadeosc.mmm"}
 #stage(main)
