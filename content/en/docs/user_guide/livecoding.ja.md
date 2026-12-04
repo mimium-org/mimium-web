@@ -47,21 +47,29 @@ mimium v3のライブコーディングは、ライブコーディング的な�
 
 ## 使用例
 
-### 基本的な例
+以下のコードで、`cps`の値を変えてみたり、notesに新しい値を加えてみてください。ディレイのテールが途切れることなくオーディオが更新されることがわかると思います。
 
-初期コード：
-```rust
-fn dsp() {
-  let freq = 440.0
-  sin(phasor(freq) * 3.14159 * 2.0)
+```mimium{height="500px",label="livecoding_demo.mmm"}
+use core::*
+use osc::*
+use delay::*
+use filter::*
+use env::*
+let notes = [60,62,64,67,72]
+fn melody(cps){
+	let len = len(notes)
+	let phase = phasor(cps/(len-1),0)
+	let i = phase*len |> floor
+	let freq = notes[i] |> midi_to_hz
+	let gate = adsr({gate= (phase*len%1) < 0.2})
+	let ff = (sinwave(1,0)+1)*1000+200
+	(saw(freq,0) ||> lowpass(_,ff,4)) * gate
 }
-```
-
-実行中の変更：
-```rust
-fn dsp() {
-  let freq = 880.0  // 編集して上書き保存するだけ
-  sin(phasor(freq) * 3.14159 * 2.0)
+let cps = 1.0
+fn dsp(){	
+	melody(cps)*0.1
+	|> tostereo
+	||> pingpong_delay(_,0.5,0.9,1.0,0.5) 
 }
 ```
 
@@ -83,7 +91,7 @@ fn dsp() {
 }
 ```
 
-上記のようなマクロを使った例では、`oscillator_bank!(3)`の引数を変更することで、オシレータの数をあたかも動的変数かのように変更でき、それでも内部状態は適切に保持されます。
+上記のようなマクロを使った例では、`oscillator_bank!(3)`の引数を変更することで、オシレータの数というコンパイル時定数をあたかも動的変数かのように変更でき、それでも内部状態は適切に保持されます。
 
 ## 技術的な実装
 

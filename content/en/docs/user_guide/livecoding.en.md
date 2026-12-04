@@ -49,22 +49,31 @@ Furthermore, it can naturally follow changes to audio graphs when editing compil
 
 ### Basic Example
 
-Initial code:
-```rust
-fn dsp() {
-  let freq = 440.0
-  sin(phasor(freq) * 3.14159 * 2.0)
+In the code below, let's tweak the `cps` value or、add new values to `notes`. You can hear the updated audio without delay tails cuts off.
+
+```mimium{height="500px",label="livecoding_demo.mmm"}
+use core::*
+use osc::*
+use delay::*
+use filter::*
+use env::*
+let notes = [60,62,64,67,72]
+fn melody(cps){
+	let len = len(notes)
+	let phase = phasor(cps/(len-1),0)
+	let i = phase*len |> floor
+	let freq = notes[i] |> midi_to_hz
+	let gate = adsr({gate= (phase*len%1) < 0.2})
+	let ff = (sinwave(1,0)+1)*1000+200
+	(saw(freq,0) ||> lowpass(_,ff,4)) * gate
+}
+let cps = 1.0
+fn dsp(){	
+	melody(cps)*0.1
+	|> tostereo
+	||> pingpong_delay(_,0.5,0.9,1.0,0.5) 
 }
 ```
-
-Changes during execution:
-```rust
-fn dsp() {
-  let freq = 880.0  // Just edit and overwrite-save
-  sin(phasor(freq) * 3.14159 * 2.0)
-}
-```
-
 ### Structural Changes with Macros
 
 ```rust
