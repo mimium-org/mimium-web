@@ -8,6 +8,72 @@ bookHidden: false
 ---
 # Release Notes
 
+## v4.1.5
+
+### Fixed bugs
+
+- Passing a record to a function that uses only some of its fields no longer reads the wrong field, e.g. `note.velocity > 0.7` in a function called with `{pitch, velocity}` (#206).
+- WASM: record fields, tuple elements and array elements used directly in comparisons or `if` now use their value instead of their address (#206).
+- Accessing, assigning or destructuring a record field that does not exist is now a compile error instead of reading unrelated memory (#208).
+- `if` inside a tuple or record literal no longer panics the compiler or returns wrong values on WASM (#209).
+- WASM: `not`, `&&` and `||` now return the same results as the VM, including for negative values (#210).
+- Tuples whose first element is long are no longer rejected as a syntax error (#211).
+- Empty functions, empty files and unfinished code no longer panic the compiler (#212).
+
+### Changed behavior
+
+- `([1, 2])`, `({a = 1, b = 2})` and `(|x, y| x)` are now plain parenthesized expressions. They were mistaken for one-element tuples, which are written with a trailing comma: `(a,)` (#211).
+- Declarations with a missing name or body, such as `fn g(x: float)`, are now reported as syntax errors (#212).
+
+## v4.1.4
+
+### Improved experience
+
+- mimium-web: compilation for hot swapping is now done on the main thread instead of the audio thread, to prevent timeouts.
+
+## v4.1.3
+
+### Fixed bugs
+
+- mimium-web: hot-swapping a program (`recompile`) that changes the number of output channels no longer panics on the audio thread. Combined with `updateMimiumAudioWorklet` in mimium-webaudio, code updates on the Web now keep internal states via the state-tree diff, as on the native backend.
+
+## v4.1.2
+
+### Fixed bugs
+
+- WASM hot-swap from mimium-cli (subprocess compile) now migrates state by the state-tree diff instead of a raw copy, so delay tails survive edits that insert or remove stateful code. The DSP state skeleton is embedded in the module as a custom section.
+- `self` (feed) state is now carried over on WASM hot-swap (it lives in linear memory and was reset on every swap).
+- State patching no longer panics when the old storage is shorter than its skeleton (lazily grown delay buffers).
+- WASM hot-swap no longer clones the whole state on the audio thread: buffers are moved, allocation happens beforehand, and old buffers are freed off the audio thread.
+
+## v4.1.1
+
+### Performance improvement
+
+- Updated the Rust code generator for better runtime performance (#202)
+- Improved the performance of WASM JIT code.
+
+## v4.1.0
+
+### Added features
+
+- Added an experimental transpiler to Rust source code, available with the `--emit-rust` option (see [Transpilation](../user_guide/transpilation)). (#201)
+
+## v4.0.2
+
+### Fixed bugs
+
+- Fixed the MIDI plugin not being loaded properly in the default build configuration (#200)
+- Fixed crashes when the scheduler is used on the WASM backend (#200)
+
+## v4.0.1
+
+### Fixed bugs
+
+- Fixed a library loading bug.
+- Fixed how the sample rate is loaded on the Web platform.
+- Fixed how remote libraries are loaded on the Web.
+
 ## v4.0.0(See [Changes in V4](v4))
 
 ### Breaking changes

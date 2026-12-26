@@ -26,3 +26,10 @@ success = "Success"
 task = "Task"
 tip = "Tip"
 warning = "Warning"
+
+
+[plugin_download_macos]
+other = "macOS版をダウンロード"
+
+[plugin_download_windows]
+other = "Windows版をダウンロード"

@@ -6,10 +6,10 @@ linkTitle: "mimium"
 # mimium
 
 
-> [!INFO] 🎉 **mimium v4 has been released!** 
-> New features include abstract data types, generics, a module system, and a WASM backend.
-> Check out the [v4 release notes](docs/releasenotes/v4) for details.
-> Also, You can try an [Online Editor](https://mimium-org.github.io/mimium-web-editor/).
+> [!INFO] 🎉 **Mimium Audio Plugin has been released!** 
+> You can now write synths and effects with mimium inside your DAW, on macOS and Windows.
+> See the [Audio Plugin](docs/audio_plugin/) page for downloads and instructions.
+> You can also try mimium in the [Online Editor](https://mimium-org.github.io/mimium-web-editor/).
 
 {{< figure src="/img/mimium_logo_slant.svg" class="center" >}}
 
@@ -76,6 +76,12 @@ fn dsp(){
 mimium is developed as open-source software in the following repository:
 
 **[{{< icons/icon vendor=fab name=github >}} https://github.com/mimium-org/mimium-rs](https://github.com/mimium-org/mimium-rs)**
+
+## Use mimium in your DAW
+
+**[Mimium Audio Plugin](docs/audio_plugin/)** lets you write synths and effects with mimium inside your DAW, as VST3, CLAP and Audio Unit (macOS) plugins.
+
+{{< plugin-download >}}
 
 ## Installation Instructions
 

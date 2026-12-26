@@ -46,6 +46,10 @@ VSCodeでインストールしたバイナリには、Language Server Protocol(L
 *Language Serverは開発初期段階であり、時々クラッシュ後プロセスが応答しないままハングアップすることがあります。この場合、VSCodeを再起動するようにしてください。＊
 
 
+## DAWの中で使う
+
+DAWの中でmimiumのコードを書いてシンセやエフェクトを作りたい場合は、macOSとWindowsに対応した **Mimium Audio Plugin** をインストールしてください。mimiumのライブラリも付属しているので、mimium本体を別途インストールする必要はありません。ダウンロードと使い方は[オーディオプラグイン](../../audio_plugin/)のページを参照してください。
+
 ## 手動でのインストール方法
 
 [GitHub Release](https://github.com/mimium-org/mimium-rs/releases)より最新版のバイナリをダウンロードできます。`mimium-cli`を適当な場所（macOS/Linuxであれば`~/.mimium`）にコピーしてください。

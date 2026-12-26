@@ -6,9 +6,9 @@ linkTitle: "mimium"
 # mimium
 
 
-> [!INFO]🎉 **mimium v4がリリースされました!** 
-> Abstract Data Type、ジェネリクス、モジュールシステム、WASMバックエンドなど多数の新機能が追加されています。
-> 詳細は[v4リリースノート](docs/releasenotes/v4)をご覧ください。
+> [!INFO] 🎉 **Mimium Audio Pluginをリリースしました!** 
+> DAWの中でmimiumのコードを書いて、シンセやエフェクトを作れるようになりました。macOSとWindowsに対応しています。
+> ダウンロードと使い方は[オーディオプラグイン](docs/audio_plugin/)のページをご覧ください。
 > また、[オンラインエディタ](https://mimium-org.github.io/mimium-web-editor/)もお試しください。
 
 
@@ -80,6 +80,12 @@ mimiumはオープンソースソフトウェアとして、以下のリポジ�
 **[{{< icons/icon vendor=fab name=github  >}} https://github.com/mimium-org/mimium-rs](https://github.com/mimium-org/mimium-rs)**
 
 
+
+## DAWでmimiumを使う
+
+**[Mimium Audio Plugin](docs/audio_plugin/)** を使うと、DAWの中でmimiumのコードを書いてシンセやエフェクトを作れます。VST3、CLAP、Audio Unit（macOS）に対応しています。
+
+{{< plugin-download >}}
 
 ## インストール方法
 

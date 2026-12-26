@@ -4,3 +4,10 @@ other = "Documentation Distributed under CC BY 4.0 "
 
 [footer_privacy_policy]
 other = "Privacy Policy"
+
+
+[plugin_download_macos]
+other = "Download for macOS"
+
+[plugin_download_windows]
+other = "Download for Windows"

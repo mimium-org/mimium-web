@@ -44,6 +44,10 @@ The binary installed through VSCode includes a Language Server Protocol (LSP) co
 
 *The Language Server is in early development and may occasionally hang after crashes. In such cases, please restart VSCode.*
 
+## Using mimium in Your DAW
+
+To write synths and effects with mimium inside your DAW, install **Mimium Audio Plugin** for macOS or Windows. It includes the mimium library, so you do not need to install mimium separately. See the [Audio Plugin](../../audio_plugin/) page for downloads and instructions.
+
 ## Manual Installation
 
 You can download the latest binary from the [GitHub Release](https://github.com/mimium-org/mimium-rs/releases) page. Copy `mimium-cli` to an appropriate location (for macOS/Linux, `~/.mimium` is recommended).
