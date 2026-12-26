@@ -1,0 +1,24 @@
+{{- /*
+  Download buttons for the latest release of mimium-audio-plugin.
+  Installer file names contain the version, so there is no fixed URL for the
+  latest file. The links open the latest release page, and the script replaces
+  them with direct links to the installers when the GitHub API is reachable.
+*/ -}}
+{{- $latest := "https://github.com/mimium-org/mimium-audio-plugin/releases/latest" -}}
+<p class="plugin-download">
+  <a class="book-btn" href="{{ $latest }}" data-plugin-installer="macOS.pkg">{{ partial "icons/icon" (dict "vendor" "fab" "name" "apple") }} {{ i18n "plugin_download_macos" }}</a>
+  <a class="book-btn" href="{{ $latest }}" data-plugin-installer="Windows.msi">{{ partial "icons/icon" (dict "vendor" "fab" "name" "windows") }} {{ i18n "plugin_download_windows" }}</a>
+</p>
+<script>
+  fetch("https://api.github.com/repos/mimium-org/mimium-audio-plugin/releases/latest")
+    .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+    .then(({ assets }) => {
+      document.querySelectorAll("[data-plugin-installer]").forEach((link) => {
+        const asset = assets.find(
+          ({ name }) => name.startsWith("Mimium-Audio-Plugin-") && name.endsWith("-" + link.dataset.pluginInstaller)
+        );
+        if (asset) link.href = asset.browser_download_url;
+      });
+    })
+    .catch(() => {}); // keep the links to the latest release page
+</script>
