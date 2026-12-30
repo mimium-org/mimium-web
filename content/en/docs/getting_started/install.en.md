@@ -50,7 +50,9 @@ To write synths and effects with mimium inside your DAW, install **Mimium Audio 
 
 ## Manual Installation
 
-You can download the latest binary from the [GitHub Release](https://github.com/mimium-org/mimium-rs/releases) page. Copy `mimium-cli` to an appropriate location (for macOS/Linux, `~/.mimium` is recommended).
+You can download the latest binary from the [GitHub Release](https://github.com/mimium-org/mimium-rs/releases) page. Extract the archive and copy all of its contents to an appropriate location (for macOS/Linux, `~/.mimium` is recommended).
+
+Keep the plugin files, such as `libmimium_midi` and `libmimium_symphonia` (`mimium_midi.dll` and `mimium_symphonia.dll` on Windows), in the same directory as `mimium-cli`. They provide MIDI input and audio file loading. Do not combine them with `mimium-cli` of another release: plugins built for v4.1.5 or older do not work with v4.2.0.
 
 ## Installation Directory
 

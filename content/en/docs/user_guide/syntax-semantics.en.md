@@ -362,14 +362,16 @@ fn bar(x = 100, y) {
 }
 
 fn dsp() {
-  // Use empty record {} to accept all defaults
-  foo({}) +           // Uses x=100, y=200, returns 301
+  // Use {..} to accept all defaults
+  foo({..}) +         // Uses x=100, y=200, returns 301
   bar({y = 300})      // Uses x=100, y=300, returns 400
   // Total: 701
 }
 ```
 
-Default values work with parameter pack syntax. You can use `{}` to accept all default values and specify only the parameters you want to override.
+Default values work with parameter pack syntax. You can use `{..}` to accept all default values, or specify only the parameters you want to override.
+
+A record can also end with `..`, as in `bar({y = 300, ..})`, to show that some parameters are left out. Leaving out a parameter without a default value is a compile error.
 
 ### Anonymous Functions (Lambdas)
 
@@ -527,6 +529,37 @@ fn dsp(){
 }
 ```
 
+Importing a name or a module that does not exist is a compile error.
+
+### Scope of `use`
+
+Imported names are visible only in the module that contains the `use` statement, and in the modules nested in it in the same file. A module does not pass on the names that it imports, so write `use` in every module that needs them.
+
+```rust
+mod synth {
+  use osc::saw
+  pub fn voice(freq) {
+    saw(freq, 0.0) * 0.2
+  }
+}
+fn dsp() {
+  // saw(220.0, 0.0) is an error here, because only synth imports saw
+  synth::voice(220.0)
+}
+```
+
+To make imported names available to the users of your module, export them with `pub use`. For example, if `mysynth.mmm` has the following content, `use mysynth::*` imports both `sinwave` and `voice`.
+
+```rust
+// mysynth.mmm
+pub use osc::sinwave
+pub fn voice(freq) {
+  sinwave(freq, 0.0) * 0.2
+}
+```
+
+> [!NOTE]
+> Before v4.2.0, imported names were visible in the whole program. If you get an error such as `phasor is not defined` after an update, add the missing `use`, such as `use osc::phasor`.
 
 ## BNF Grammar Definitions and Operator Precedence
 
