@@ -520,7 +520,7 @@ fn dsp() {
 }
 ```
 
-With `use` syntax, mimium first searches relative to the current file. If not found, it searches `~/.mimium/lib`. Using asterisk (`*`) imports all public symbols from the module.
+With `use` syntax, mimium first searches the library directories, such as `~/.mimium/lib`. If not found, it searches relative to the current file. A file of your own with the same name as a standard library, such as `osc.mmm`, is therefore not used. Using asterisk (`*`) imports all public symbols from the module.
 
 ```rust
 use osc::sinwave
