@@ -52,7 +52,9 @@ DAWの中でmimiumのコードを書いてシンセやエフェクトを作り�
 
 ## 手動でのインストール方法
 
-[GitHub Release](https://github.com/mimium-org/mimium-rs/releases)より最新版のバイナリをダウンロードできます。`mimium-cli`を適当な場所（macOS/Linuxであれば`~/.mimium`）にコピーしてください。
+[GitHub Release](https://github.com/mimium-org/mimium-rs/releases)より最新版のバイナリをダウンロードできます。アーカイブを展開し、中身をすべて適当な場所（macOS/Linuxであれば`~/.mimium`）にコピーしてください。別の場所に置く場合は、標準ライブラリが見つかるように、`lib`ディレクトリを`~/.mimium/lib`にコピーしてください。
+
+`libmimium_midi`や`libmimium_symphonia`などのプラグインのファイル（Windowsでは`mimium_midi.dll`と`mimium_symphonia.dll`）は、`mimium-cli`と同じディレクトリに置いてください。MIDI入力やオーディオファイルの読み込みに使われます。別のリリースの`mimium-cli`とは組み合わせないでください。v4.1.5以前向けにビルドされたプラグインは、v4.2.0では動作しません。
 
 ## インストールディレクトリ
 

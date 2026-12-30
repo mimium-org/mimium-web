@@ -8,6 +8,47 @@ bookHidden: false
 ---
 # Release Notes
 
+## v4.2.0
+
+### Breaking changes
+
+- Names imported by `use` are now visible only in the module that contains the statement, including the modules nested in it in the same file. Previously they were visible in the whole program, so modules that imported different functions with the same name conflicted. Code that relied on names imported by another module, such as `phasor` after only `use drive::*`, needs its own `use`. `pub use` still exports names, now also for `pub use foo::*`. See [Modules](../user_guide/syntax-semantics/#modules) (#219).
+- Importing a name or a module that does not exist, such as `use osc::nothing`, is now a compile error at the `use` statement, even if the name is never used (#218).
+- Paths such as `util::f` now refer to a submodule `util` of the current module before a top-level module with the same name (#219).
+- `use foo::...` is now a compile error when `foo` is already loaded from a different file with different content. Previously, the functions of the file loaded first were used silently. `mod foo` loads a file as a submodule instead (#219).
+- In a record that ends with `..`, leaving out a parameter without a default value, or giving a field twice, is now a compile error (#217).
+- Dynamic plugins now have an ABI number, and work with every version of mimium that has the same number, whichever version of the Rust compiler was used. Other plugins, including all plugins built for v4.1.5 or older, are rejected instead of causing undefined behavior. `mimium-cli --print-plugin-abi` prints the number (#221, #225).
+
+### New features
+
+- `mimium-cli --plugin-dir <DIR>` loads all dynamic plugins in a directory, in addition to those that come with mimium. It fails if one of them cannot be loaded. A plugin that cannot be initialized on this computer is left out with a warning (#226).
+- The release archives contain the license notices of the libraries used in the binaries (#215).
+
+### Fixed bugs
+
+- MIDI input now works in `mimium-cli`. The dynamically loaded MIDI plugin never connected to a device, and its functions returned 0 on the WASM backend (#224).
+- The 16th MIDI channel is no longer ignored (#224).
+- The plugins in the release archives have the file names that `mimium-cli` looks for, such as `libmimium_midi.so`. Previously they were never loaded (#222).
+- Macros of dynamic plugins that return a record, such as `Sampler_mono!`, no longer fail on the VM with an error that an existing field does not exist (#221).
+- WASM: runtime functions of dynamic plugins are now called. They can take strings and return tuples and records (#224).
+- WASM: programs with more than 64 words of state no longer return wrong values when functions return tuples or records (#224).
+- Default values of parameters can contain operators and qualified names, such as `fn f(x, min=-0.7)`, also in programs without macros. Such programs panicked the compiler, for example with only `use drive::clamp` (#216).
+- Calls with an incomplete record, such as `f({a = 1.0, ..})`, now fill in the default values of the omitted parameters. The VM returned wrong values, and WASM made an invalid module (#217).
+- `f({..})` now also works for a function whose only parameter has a default value (#217).
+- Operators and `self` in an incomplete record, such as `f({a = -1.0, ..})`, no longer panic the compiler (#217).
+
+### Changed behavior
+
+- `mimium-cli` prints information messages with the prefix `[I]` instead of `[*]` (#215).
+
+### For plugin developers
+
+See [Dynamic Plugins](../developer_guide/mimium-as-rust-library/#dynamic-plugins) for an overview.
+
+- Runtime functions listed in `mimium_export_plugin!` now need `#[mimium_plugin_fn]`, which also accepts `String` arguments (#221).
+- `mimium_export_plugin!` accepts `after_main`, a method that is called after `main` was executed (#224).
+- Macros of dynamic plugins can now return only literals, variables, calls, lambdas, tuples and records, and cannot inspect code that they receive. Types and code are serialized instead of sharing the interner of the host (#223).
+
 ## v4.1.5
 
 ### Fixed bugs

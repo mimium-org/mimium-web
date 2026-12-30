@@ -51,6 +51,25 @@ mimium v2コンパイラでは、特定のRustクレートやプラットフォ�
 
 mimiumの特徴的な機能である`@`演算子を用いたスケジューリングも、このシステムプラグインを介して実現されています。
 
+### 動的プラグイン
+
+共有ライブラリとしてコンパイルしたプラグインは、mimium本体を再コンパイルせずに、実行時に読み込むことができます。必要なエクスポートは`mimium_export_plugin!`マクロが生成します。`#[mimium_plugin_fn]`を付けたRustのメソッドは、VMとWASMのどちらのバックエンドでもmimiumから呼び出せます。
+
+`mimium-cli`は、実行ファイルと同じディレクトリにあるプラグインを読み込みます。自作のプラグインも読み込むには、そのディレクトリを指定します。
+
+```sh
+mimium-cli --plugin-dir ./my-plugins main.mmm
+```
+
+ファイル名は、macOSでは`libmimium_<name>.dylib`、Linuxでは`libmimium_<name>.so`、Windowsでは`mimium_<name>.dll`とする必要があります。
+
+v4.2.0から、動的プラグインにはABI番号が付いています。プラグインは、ビルドに使ったRustコンパイラのバージョンにかかわらず、番号が同じすべてのバージョンのmimiumで動作し、番号が異なる場合は拒否されます。番号は次のコマンドで確認できます。
+
+```sh
+mimium-cli --print-plugin-abi
+```
+
+v4.1.5以前向けにビルドしたプラグインは、再ビルドが必要です。動的プラグインのマクロの制限などの詳細は、mimium-rsリポジトリの[プラグイン開発ガイド（英語）](https://github.com/mimium-org/mimium-rs/blob/main/crates/lib/plugins/Readme.md)を参照してください。
 
 ## Rust上でmimiumを使用する
 

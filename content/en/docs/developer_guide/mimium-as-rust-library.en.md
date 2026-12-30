@@ -51,6 +51,26 @@ Additionally, system plugins can register callbacks at various points, such as i
 
 The scheduling feature of `@` operator—a distinctive feature of mimium—is also achieved through this system plugin.
 
+### Dynamic Plugins
+
+Plugins compiled as shared libraries can be loaded at runtime, without recompiling mimium. The `mimium_export_plugin!` macro generates the necessary exports, and `#[mimium_plugin_fn]` makes a Rust method callable from mimium on both the VM and the WASM backend.
+
+`mimium-cli` loads the plugins next to its executable. To load your own plugins as well, pass their directory:
+
+```sh
+mimium-cli --plugin-dir ./my-plugins main.mmm
+```
+
+The files have to be named `libmimium_<name>.dylib` on macOS, `libmimium_<name>.so` on Linux and `mimium_<name>.dll` on Windows.
+
+Since v4.2.0, dynamic plugins have an ABI number. A plugin works with every version of mimium that has the same number, whichever version of the Rust compiler was used, and is rejected otherwise. The following command prints the number:
+
+```sh
+mimium-cli --print-plugin-abi
+```
+
+Plugins built for v4.1.5 or older have to be rebuilt. For details, such as the restrictions on macros of dynamic plugins, see the [plugin development guide](https://github.com/mimium-org/mimium-rs/blob/main/crates/lib/plugins/Readme.md) in the mimium-rs repository.
+
 ## Using mimium in Rust
 
 TBD
