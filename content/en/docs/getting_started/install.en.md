@@ -84,4 +84,4 @@ Now, try running the following command in the terminal (make sure your speaker v
 mimium-cli hello.mmm
 ```
 
-Proceed to the [Making Sound](./makingsound) page for a more detailed explanation of the syntax.
+Proceed to the [What is Sound Programming?](../makingsound/) page for a more detailed explanation of the syntax.
