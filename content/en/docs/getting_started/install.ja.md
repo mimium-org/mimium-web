@@ -88,4 +88,4 @@ mimium-cli --help
 mimium-cli hello.mmm
 ```
 
-[Making Sound](./makingsound)のページからより詳しい文法の解説に進みましょう。
+[音楽プログラミングとは？](../makingsound/)のページからより詳しい文法の解説に進みましょう。
