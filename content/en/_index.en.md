@@ -77,6 +77,12 @@ mimium is developed as open-source software in the following repository:
 
 **[{{< icons/icon vendor=fab name=github >}} https://github.com/mimium-org/mimium-rs](https://github.com/mimium-org/mimium-rs)**
 
+## Introductory Talk
+
+This talk from ADC (Audio Developer Conference) Japan 2026 introduces the language design of mimium, live coding, the runtime implementation and the plugin system. The [slides](https://matsuuratomoya.com/research/adcjapan-2026/slides.html) are also available.
+
+{{< youtube id="dHo6PT02TFQ" title="mimium: Multi-purpose Functional DSP Programming Language - Tomoya Matsuura, ADC Japan 2026" loading="lazy" >}}
+
 ## Use mimium in your DAW
 
 **[Mimium Audio Plugin](docs/audio_plugin/)** lets you write synths and effects with mimium inside your DAW, as VST3, CLAP and Audio Unit (macOS) plugins.
