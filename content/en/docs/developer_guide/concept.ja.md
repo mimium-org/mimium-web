@@ -26,7 +26,7 @@ mimiumは、単純型付きラムダ計算（Simply Typed Lambda Calculus:STLC�
 
 言語設計とランタイムの実装の概要については、ADC Japan 2026での講演（英語）もご覧ください。
 
-[mimium: Multi-purpose Functional DSP Programming Language (YouTube)](https://www.youtube.com/watch?v=dHo6PT02TFQ)
+[Multi-purpose Functional DSP Processing Programming Language - mimium (YouTube)](https://www.youtube.com/watch?v=dHo6PT02TFQ)
 
 
 [^llvm]: mimiumv0.xではLLVMというコンパイラ基盤を用いたJITコンパイルを行なっていましたが、v2設計に伴い理論的基盤を詳細に設計することを優先したため、独自のバイトコードインタプリタでの実行の方針をとることにしました。

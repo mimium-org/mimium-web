@@ -85,7 +85,7 @@ mimiumはオープンソースソフトウェアとして、以下のリポジ�
 
 ADC（Audio Developer Conference）Japan 2026での講演（英語）です。mimiumの言語設計、ライブコーディング、ランタイムの実装、プラグインシステムを紹介しています。[スライド](https://matsuuratomoya.com/research/adcjapan-2026/slides.html)も公開しています。
 
-{{< youtube id="dHo6PT02TFQ" title="mimium: Multi-purpose Functional DSP Programming Language - 松浦知也, ADC Japan 2026" loading="lazy" >}}
+{{< youtube id="dHo6PT02TFQ" title="Multi-purpose Functional DSP Processing Programming Language - mimium - 松浦知也, ADC Japan 2026" loading="lazy" >}}
 
 ## DAWでmimiumを使う
 

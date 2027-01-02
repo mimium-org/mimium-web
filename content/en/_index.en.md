@@ -81,7 +81,7 @@ mimium is developed as open-source software in the following repository:
 
 This talk from ADC (Audio Developer Conference) Japan 2026 introduces the language design of mimium, live coding, the runtime implementation and the plugin system. The [slides](https://matsuuratomoya.com/research/adcjapan-2026/slides.html) are also available.
 
-{{< youtube id="dHo6PT02TFQ" title="mimium: Multi-purpose Functional DSP Programming Language - Tomoya Matsuura, ADC Japan 2026" loading="lazy" >}}
+{{< youtube id="dHo6PT02TFQ" title="Multi-purpose Functional DSP Processing Programming Language - mimium - Tomoya Matsuura, ADC Japan 2026" loading="lazy" >}}
 
 ## Use mimium in your DAW
 
