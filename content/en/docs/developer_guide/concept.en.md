@@ -24,4 +24,8 @@ For a detailed theoretical explanation, refer to the following paper by the desi
 
 [Lambda-mmm: An Intermediate Representation Based on Lambda Calculus for Synchronous Signal Processing Languages (Available Online)](https://matsuuratomoya.com/en/research/lambdammm-ifc-2024/)
 
+For an overview of the language design and the runtime implementation, see also the talk at ADC Japan 2026:
+
+[Multi-purpose Functional DSP Processing Programming Language - mimium (YouTube)](https://www.youtube.com/watch?v=dHo6PT02TFQ)
+
 [^llvm]: In mimium v0.x, JIT compilation using the LLVM compiler infrastructure was employed. However, with the v2 design, the decision was made to prioritize a detailed theoretical foundation, leading to the adoption of execution via a custom bytecode interpreter.
